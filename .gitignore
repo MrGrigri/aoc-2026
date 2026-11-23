@@ -1,0 +1,6 @@
+node_modules/
+.env
+
+# Puzzle inputs and examples are personal or copyrighted; never commit them
+**/input.txt
+**/examples.txt

@@ -25,12 +25,16 @@ const solution = await import(pathToFileURL(solutionPath).href);
 for (const name of ["part1", "part2"]) {
   if (typeof solution[name] !== "function") {
     console.log(`${name}: not exported`);
+
     continue;
   }
+
   const start = performance.now();
+
   try {
     const result = await solution[name](input);
     const ms = (performance.now() - start).toFixed(2);
+
     console.log(`${name}: ${result} (${ms} ms)`);
   } catch (error) {
     console.log(`${name}: ${error instanceof Error ? error.message : error}`);

@@ -11,7 +11,7 @@ export const daysRoot = fileURLToPath(new URL("../src/days/", import.meta.url));
  */
 export function formatDay(arg) {
   const n = Number(arg);
-  if (!Number.isInteger(n) || n < 1 || n > 25) {
+  if (!Number.isInteger(n) || n < 0 || n > 25) {
     throw new Error(`Day must be a whole number from 1 to 25, got "${arg}"`);
   }
   return String(n).padStart(2, "0");

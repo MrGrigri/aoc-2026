@@ -14,7 +14,7 @@ export function lines(input) {
  * @param {string} text
  * @returns {number[]}
  */
-export function ints(text) {
+export function extractIntegers(text) {
   return (text.match(/-?\d+/g) ?? []).map(Number);
 }
 

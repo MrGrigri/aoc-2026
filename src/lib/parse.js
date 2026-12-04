@@ -1,11 +1,30 @@
 /**
- * Split puzzle input into lines, dropping the trailing empty line.
- *
+ * @overload
  * @param {string} input
+ * @param {1} lines
+ * @returns {string}
+ */
+/**
+ * @overload
+ * @param {string} input
+ * @param {number} [lines]
  * @returns {string[]}
  */
-export function lines(input) {
-  return input.replace(/\r\n/g, "\n").split("\n").filter((line) => line.length > 0);
+/**
+ * Split puzzle input into lines, dropping the trailing empty line.
+ *
+ * @param {string} input the contents of input.txt
+ * @param {number} [lines] optional number of lines to return
+ * @returns {string | string[]} a string for one line, otherwise an array
+ */
+export function lines(input, lines) {
+  const allLines = input.replace(/\r\n/g, "\n").split("\n").filter((line) => line.length > 0);
+  if (lines === undefined) {
+    return allLines;
+  }
+
+  const selected = allLines.slice(0, lines);
+  return lines === 1 ? (selected[0] ?? "") : selected;
 }
 
 /**

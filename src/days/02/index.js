@@ -1,22 +1,35 @@
 import { lines } from "../../lib/parse.js";
+import { COLOR_KEYS, MATRIX } from "./constants.js";
 
-const KEY = {
-  RED: 'r',
-  ORANGE: 'o',
-  YELLOW: 'y',
-  GREEN: 'g',
-  BLUE: 'b',
-  VIOLET: 'v',
-}
+
+/**
+ * Gets the next priority based on current color
+ * @param {import('./types.js').ColorKeys} currentColor
+ *
+ * @returns {Record<string, number> | undefined} the next priority mapping for the current color
+ */
+const getPriority = (currentColor) => MATRIX[currentColor];
 
 /**
  * @param {string} input the contents of input.txt
  * @returns {number | string}
  */
 export function part1(input) {
-  const inputLines = lines(input);
-  const matrix = [];
-  throw new Error("Not implemented");
+  const inputLines = lines(input, 1);
+  const char = [COLOR_KEYS.RED, ...inputLines];
+
+  const sum = char
+    .map((c, i) => {
+      const next = char[i + 1];
+      if (next === undefined) return;
+
+      return MATRIX[c]?.[next];
+    })
+    .reduce((acc, val) => (acc ?? 0) + (val ?? 0), 0);
+
+  if (sum === undefined) throw new Error("No sum calculated");
+
+  return sum;
 }
 
 /**
@@ -24,5 +37,8 @@ export function part1(input) {
  * @returns {number | string}
  */
 export function part2(input) {
-  throw new Error("Not implemented");
+  const inputLines = lines(input, 1);
+  const char = [COLOR_KEYS.RED, ...inputLines];
+
+  
 }

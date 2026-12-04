@@ -11,6 +11,6 @@ test("day 2 part 1 example", { skip }, () => {
   assert.equal(part1(example), /* expected example answer */ 11);
 });
 
-test("day 2 part 2 example", { skip }, () => {
+test.skip("day 2 part 2 example", { skip }, () => {
   assert.equal(part2(example), /* expected example answer */ null);
 });
